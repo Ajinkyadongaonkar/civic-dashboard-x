@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "GovernmentEmployee": {
+      "title": "Government Employee",
+      "description": "Represents a government employee in the hierarchy",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "department": { "type": "string" },
+        "reportsTo": { "type": "string", "description": "ID of the supervisor" },
+        "isVacant": { "type": "boolean" },
+        "reputationPoints": { "type": "number", "default": 0 },
+        "vacancyDate": { "type": "string" },
+        "replacementDeadline": { "type": "string" }
+      },
+      "required": ["id", "username", "password", "name", "designation", "department"]
+    },
+    "Citizen": {
+      "title": "Citizen Profile",
+      "description": "Represents a citizen user and their community standing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "credits": { "type": "number", "default": 0 },
+        "level": { "type": "number", "default": 1 },
+        "avatar": { "type": "string" },
+        "impact": { "type": "string" },
+        "supportedLeaderId": { "type": "string", "description": "ID of the politician they support" },
+        "partyName": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Report": {
+      "title": "Community Report",
+      "description": "A report filed by a citizen or official",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["water", "parks", "roads", "waste", "ecology", "safety", "animals", "lights"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "object", "properties": { "lat": { "type": "number" }, "lng": { "type": "number" }, "address": { "type": "string" } } },
+        "status": { "type": "string", "enum": ["awaiting_verification", "pending", "in_progress", "resolved", "rejected"], "default": "awaiting_verification" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"], "default": "medium" },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"], "description": "AI determined severity" },
+        "pointsAwarded": { "type": "number", "description": "Reputation points awarded for resolving this" },
+        "reporterId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "assignedToId": { "type": "string" },
+        "verificationCount": { "type": "number", "default": 0 },
+        "verifiedBy": { "type": "array", "items": { "type": "string" }, "description": "User IDs who verified this" }
+      },
+      "required": ["id", "type", "title", "reporterId", "timestamp"]
+    },
+    "Leader": {
+      "title": "Politician/Leader",
+      "description": "A community leader or politician",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "ward": { "type": "string" },
+        "focus": { "type": "string" },
+        "party": { "type": "string" },
+        "education": { "type": "string" },
+        "totalSubordinates": { "type": "number", "default": 0 }
+      },
+      "required": ["id", "name", "role", "ward"]
+    },
+    "Badge": {
+      "title": "Achievement Badge",
+      "description": "A badge earned by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "level": { "type": "number" },
+        "maxLevel": { "type": "number" },
+        "category": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["id", "userId", "name", "level", "maxLevel"]
+    },
+    "CityDrive": {
+      "title": "City Drive",
+      "description": "An ongoing community event or drive",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "time": { "type": "string" },
+        "volunteers": { "type": "number", "default": 0 },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title", "time"]
+    },
+    "WaterSchedule": {
+      "title": "Water Supply Schedule and Tank Level",
+      "description": "Represents the water supply timing and storage tank levels for a specific ward",
+      "type": "object",
+      "properties": {
+        "wardId": { "type": "string" },
+        "timing": { "type": "string" },
+        "tankLevel": { "type": "number" },
+        "assignedOfficerId": { "type": "string" },
+        "assignedOfficerName": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["wardId"]
+    }
+  },
+  "firestore": {
+    "/employees/{employeeId}": { "schema": "GovernmentEmployee" },
+    "/citizens/{citizenId}": { "schema": "Citizen" },
+    "/reports/{reportId}": { "schema": "Report" },
+    "/leaders/{leaderId}": { "schema": "Leader" },
+    "/badges/{badgeId}": { "schema": "Badge" },
+    "/drives/{driveId}": { "schema": "CityDrive" },
+    "/water_schedules/{wardId}": { "schema": "WaterSchedule" }
+  }
+}
